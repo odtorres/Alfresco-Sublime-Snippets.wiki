@@ -182,6 +182,21 @@ Just type the command and press ctrl + space
 </type>
 ----
 
+== type dataListItem
+[source,xml]
+----
+<type name="$1:name">
+	<title>Title</title>
+	<parent>dl:dataListItem</parent>
+	<properties>		
+		<property name="$1:text">
+			<title>Text</title>
+			<type>d:text</type>
+		</property>
+	</properties>	
+</type>
+----
+
 == propertyBoolean
 [source,xml]
 ----

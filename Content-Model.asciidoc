@@ -70,8 +70,264 @@ Just type the command and press ctrl + space
 </model>
 ----
 
-== model 
+== description
 [source,xml]
 ----
+<description>description</description>
+<author>Author</author>
+<published>Date</published>
+<version>1.0</version>
+----
 
+== imports
+[source,xml]
+----
+<imports>
+	<import prefix="d" uri="http://www.alfresco.org/model/dictionary/1.0" />
+	<import prefix="cm" uri="http://www.alfresco.org/model/content/1.0" />
+	<import prefix="sys" uri="http://www.alfresco.org/model/system/1.0" />
+</imports>
+----
+
+== namespaces
+[source,xml]
+----
+<namespaces>
+	<namespace prefix="$1" uri="http://www.org/v3.1/module/$2/model/1.0" />
+</namespaces>
+----
+
+== constraints
+[source,xml]
+----
+<constraints>
+	
+</constraints>
+----
+
+== constraint List
+[source,xml]
+----
+<constraint name="$1:$2" type="LIST">
+	<parameter name="allowedValues">
+		<list>
+			<value>1</value>
+			<value>2</value>
+			<value>3</value>
+		</list>
+	</parameter>
+</constraint>
+----
+
+
+== constraints MINMAX
+[source,xml]
+----
+<constraint name="$1:$2" type="MINMAX">
+ <parameter name="minValue">
+    <value>0</value>
+ </parameter>
+ <parameter name="maxValue">
+    <value>100</value>
+ </parameter>
+</constraint>
+----
+
+== constraint REGEX
+[source,xml]
+----
+<constraint name="$1:$2" type="REGEX">
+   <parameter name="expression">
+      <value><![CDATA[(.*[\"\*\\\>\<\?\/\:\|]+.*)|(.*[\.]?.*[\.]+$)|(.*[ ]+$)] ]></value>
+   </parameter>
+   <parameter name="requiresMatch"><value>false</value></parameter>
+</constraint>
+----
+
+== types
+[source,xml]
+----
+<types>
+	
+</types>
+----
+
+== type sysbase
+[source,xml]
+----
+<type name="$1:$2">
+	<title>Title</title>
+	<parent>sys:base</parent>
+	<properties>		
+		<property name="$1:text">
+			<title>Text</title>
+			<type>d:text</type>
+		</property>				
+	</properties>	
+</type>
+----
+
+== propertyBoolean
+[source,xml]
+----
+<property name="$1:$2">
+	<title>boolean</title>
+	<type>d:boolean</type>
+</property>
+----
+
+== propertyContent
+[source,xml]
+----
+<property name="$1:text">
+	<title>Content</title>
+	<type>d:content</type>
+</property>
+----
+
+== propertyDate
+[source,xml]
+----
+<property name="$1:date">
+	<title>Date</title>
+	<type>d:date</type>
+</property>
+----
+
+== propertyDatetime
+[source,xml]
+----
+<property name="$1:$2">
+	<title>datetime</title>
+	<type>d:datetime</type>
+</property>
+----
+
+== propertyDouble
+[source,xml]
+----
+<property name="$1:$2">
+	<title>double</title>
+	<type>d:double</type>	
+</property>
+----
+
+== propertyFloat
+[source,xml]
+----
+<property name="$1:$2">
+	<title>float</title>
+	<type>d:float</type>	
+</property>
+----
+
+== propertyInt
+[source,xml]
+----
+<property name="$1:$2">
+	<title>Int</title>
+	<type>d:int</type>	
+</property>
+----
+
+== propertyList
+[source,xml]
+----
+<property name="$1:list">
+	<title>List</title>
+	<type>d:text</type>
+	<constraints>
+		<constraint ref="$1:x-list" />
+	</constraints>
+</property>
+----
+
+== propertyLong
+[source,xml]
+----
+<property name="$1:$2">
+	<title>Long</title>
+	<type>d:long</type>	
+</property>
+----
+
+== propertyMltext
+[source,xml]
+----
+<property name="$1:text">
+	<title>Text</title>
+	<type>d:mltext</type>
+</property>
+----
+
+== propertyText
+[source,xml]
+----
+<property name="$1:text">
+	<title>Text</title>
+	<type>d:text</type>
+</property>
+----
+
+== multiple
+[source,xml]
+----
+<multiple>true</multiple>
+----
+
+== mandatory
+[source,xml]
+----
+<mandatory>true</mandatory>
+----
+
+== mandatory aspects
+[source,xml]
+----
+<mandatory-aspects>
+	<aspect>cm:auditable</aspect>
+	<aspect>cm:author</aspect>
+</mandatory-aspects>
+----
+
+== associations
+[source,xml]
+----
+<associations>
+	
+</associations>
+----
+
+== association
+[source,xml]
+----
+<association name="$1:$2">
+   <title>Title</title>
+   <source>
+      <mandatory>false</mandatory>
+      <many>true</many>
+   </source>
+   <target>
+      <class>cm:person</class>
+      <mandatory>false</mandatory>
+      <many>false</many>
+   </target>
+</association>
+----
+
+== child association
+[source,xml]
+----
+<child-association name="$1:$2">
+   <source>
+	  <mandatory>false</mandatory>
+	  <many>false</many>
+   </source>
+   <target>
+	  <class>cm:folder</class>
+	  <mandatory enforced="true">true</mandatory>
+	  <many>false</many>
+   </target>
+   <duplicate>false</duplicate>
+</child-association>
 ----

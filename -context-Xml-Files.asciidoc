@@ -1,0 +1,95 @@
+= Context Xml Files
+
+Just type the command and press ctrl + space
+
+== beans init 
+[source,xml]
+----
+ <?xml version=1.0 encoding=UTF-8?> 
+ <beans> </beans>
+----
+
+== bean model 
+[source,xml]
+----
+<!-- Registration of new models -->
+<bean id="$1" parent="dictionaryModelBootstrap" depends-on="dictionaryBootstrap">
+    <property name="models">
+        <list>
+            <value>alfresco/module/$2/model/$3.xml</value>
+        </list>
+    </property>
+</bean>
+----
+
+== bean resourceBundles
+[source,xml]
+----
+ <!-- Registration of new resourceBundles -->
+<bean id="$1" class="org.alfresco.web.app.ResourceBundleBootstrap">
+  <property name="resourceBundles">
+    <list>
+      <value>alfresco.module.$2.messages.$3</value>        
+    </list>
+  </property>
+</bean>
+----
+
+
+== bean workflow
+[source,xml]
+----
+<!-- Registration of new workflow -->
+<bean id="$1" parent="workflowDeployer">
+    <property name="workflowDefinitions">
+        <list>
+            <props>
+                <prop key="engineId">activiti</prop>
+                <prop key="location">alfresco/module/$2/workflows/$3.bpmn</prop>
+                <prop key="mimetype">text/xml</prop>
+                <prop key="redeploy">false</prop>
+            </props>            
+        </list>
+    </property>
+</bean>
+----
+
+
+== bean jsService
+[source,xml]
+----
+<bean id="$1" class="org.mycode" parent="baseJavaScriptExtension">
+  <property name="extensionName">
+      <value>myJSService</value>
+  </property>  
+</bean>
+----
+
+== property globalproperties
+[source,xml]
+----
+<property name="myName" value="${name.my.value}"/>
+----
+
+== props workflow
+[source,xml]
+----
+<props>
+    <prop key="engineId">activiti</prop>
+    <prop key="location">alfresco/module/$1/workflows/$2.bpmn</prop>
+    <prop key="mimetype">text/xml</prop>
+    <prop key="redeploy">false</prop>
+</props>
+----
+
+== value model
+[source,xml]
+----
+<value>alfresco/module/$1/model/$2.xml</value>
+----
+
+== value resource
+[source,xml]
+----
+<value>alfresco.module.$1.messages.$2</value>
+----

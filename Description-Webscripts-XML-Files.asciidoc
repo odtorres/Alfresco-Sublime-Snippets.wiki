@@ -1,0 +1,184 @@
+= Description Webscripts XML Files
+
+Just type the command and press ctrl + space
+
+== webscript 
+[source,xml]
+----
+ <webscript>
+	<shortname>human readable name for the Web Script</shortname>
+	<description>(optional) is documentation for the Web Script </description>
+	<url>/org/helloworld?to={name}</url>
+	<url>/org/hello/world?to={name}</url>  
+        <authentication>user</authentication>
+
+	<format default="html">extension</format>   
+        <family>name of family</family>	
+</webscript>
+----
+
+== authentication none 
+[source,xml]
+----
+<authentication>none</authentication>
+----
+
+== authentication user
+[source,xml]
+----
+<authentication>user</authentication>
+----
+
+== authentication guest
+[source,xml]
+----
+<authentication>guest</authentication>
+----
+
+== authentication admin
+[source,xml]
+----
+<authentication>admin</authentication>
+----
+
+== authentication runas
+[source,xml]
+----
+<authentication runas="admin">user</authentication>
+----
+
+== cache
+[source,xml]
+----
+<cache>
+ <never>false</never>
+ <public>true</public>
+ <mustrevalidate/>
+</cache>
+----
+
+== family
+[source,xml]
+----
+<family>name of family</family>
+----
+
+== format html argument
+[source,xml]
+----
+<format default="html">argument</format>
+----
+
+== format html extension
+[source,xml]
+----
+<format default="html">extension</format>
+----
+
+== format html any
+[source,xml]
+----
+<format default="html">any</format>
+----
+
+== format json argument
+[source,xml]
+----
+<format default="json">argument</format>
+----
+
+== format json extension
+[source,xml]
+----
+<format default="json">extension</format>
+----
+
+== format json any
+[source,xml]
+----
+<format default="json">any</format>
+----
+
+== lifecycle none
+[source,xml]
+----
+<lifecycle>none</lifecycle>
+----
+
+== lifecycle sample
+[source,xml]
+----
+<lifecycle>sample</lifecycle>
+----
+
+== lifecycle draft
+[source,xml]
+----
+<lifecycle>draft</lifecycle>
+----
+
+== lifecycle public_api
+[source,xml]
+----
+<lifecycle>public_api</lifecycle>
+----
+
+== lifecycle draft_public_api
+[source,xml]
+----
+<lifecycle>draft_public_api</lifecycle>
+----
+
+== lifecycle deprecated
+[source,xml]
+----
+<lifecycle>deprecated</lifecycle>
+----
+
+== lifecycle internal
+[source,xml]
+----
+<lifecycle>internal</lifecycle>
+----
+
+== negotiate
+[source,xml]
+----
+<negotiate accept="text/html">html</negotiate>
+----
+
+== transaction none
+[source,xml]
+----
+<transaction>none</transaction>
+----
+
+== transaction required
+[source,xml]
+----
+<transaction>required</transaction>
+----
+
+== transaction requiresnew
+[source,xml]
+----
+<transaction>requiresnew</transaction>
+----
+
+== url arg
+[source,xml]
+----
+<url>/org/helloworld?to={name}&amp;subject={subject}</url>
+----
+
+== url vartemp
+[source,xml]
+----
+<url>/org/{userid}</url>
+----
+
+== url all
+[source,xml]
+----
+<url>/org/{userid}?to={name}&amp;subject={subject}</url>
+----

@@ -1,0 +1,81 @@
+= UTF-8
+
+Just type the command and press ctrl + space
+
+== Á
+[source,xml]
+----
+\u00c1
+----
+
+== á
+[source,xml]
+----
+\u00e1
+----
+
+== É
+[source,xml]
+----
+\u00c9
+----
+
+== é
+[source,xml]
+----
+\u00e9
+----
+
+== Í
+[source,xml]
+----
+\u00cd
+----
+
+== í
+[source,xml]
+----
+\u00ed
+----
+
+== Ñ
+[source,xml]
+----
+\u00d1
+----
+
+== ñ
+[source,xml]
+----
+\u00f1
+----
+
+== Ó
+[source,xml]
+----
+\u00d3
+----
+
+== ó
+[source,xml]
+----
+\u00f3
+----
+
+== sig?
+[source,xml]
+----
+\u00bf
+----
+
+== Ú
+[source,xml]
+----
+\u00da
+----
+
+== ú
+[source,xml]
+----
+\u00fa
+----

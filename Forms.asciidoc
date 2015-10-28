@@ -233,7 +233,7 @@ Just type the command and press ctrl + space
 	<control template="/org/alfresco/components/form/controls/textarea.ftl">		
 	</control>
 </field>
----
+----
 
 == field textfield
 [source,xml]

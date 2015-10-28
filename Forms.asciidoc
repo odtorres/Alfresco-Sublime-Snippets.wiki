@@ -1,0 +1,286 @@
+= Forms
+
+Just type the command and press ctrl + space
+
+== alfresco config 
+[source,xml]
+----
+<alfresco-config>
+	
+</alfresco-config>
+----
+
+== config actions 
+[source,xml]
+----
+<config evaluator="string-compare" condition="DocLibActions">
+	<actions>
+		<!-- type="javascript" -->
+		<action id="add-element" icon="add-element" type="javascript" label="label.action.add-element">
+			<param name="function">onActionFormDialog</param>
+			<param name="itemKind">action</param>
+			<param name="itemId">add-element</param>
+			<param name="mode">create</param>
+			<param name="destination">{node.nodeRef}</param>
+			<param name="successMessage">message.add-element.success</param>
+			<param name="failureMessage">message.add-element.failure</param>
+		</action>
+		<!--  type="pagelink"  -->
+		<action id="manage-element" type="pagelink" icon="manage-element" label="label.actions.manage-element">
+            <param name="page">manage-element?nodeRef={node.nodeRef}</param>
+         </action>
+         <!--  type="link"  -->
+		<action id="manage-element" type="link" icon="manage-element" label="label.actions.manage-element">
+            <param name="page">manage-element?nodeRef={node.nodeRef}</param>
+         </action>
+	</actions>
+	<actionGroups>
+		<actionGroup id="document-browse">
+			<action index="110" id="add-element"/>
+			<action index="110" id="manage-element"/>
+			</actionGroup>
+		<actionGroup id="document-details">
+			<action index="110" id="add-element"/>
+			<action index="110" id="manage-element"/>
+		</actionGroup>
+		<actionGroup id="folder-browse">
+			<action index="102" id="add-element"/>
+			<action index="125" id="manage-element"/>
+		</actionGroup>
+		<actionGroup id="folder-details">
+			<action index="102" id="add-element"/>
+			<action index="125" id="manage-element"/>
+		</actionGroup>
+	</actionGroups>
+</config>
+----
+
+== config aspects 
+[source,xml]
+----
+<config evaluator="string-compare" condition="DocumentLibrary">
+  <aspects>   
+   <visible>
+       <aspect name="$1:$2" />       
+   </visible>
+
+   <addable>
+   </addable>
+   
+   <removeable>
+   </removeable>
+  </aspects>
+</config>
+----
+
+== config create-content
+[source,xml]
+----
+<config evaluator="string-compare" condition="DocumentLibrary">
+  <create-content>         
+    <content id="$1" label="$2" type="pagelink" index="10" icon="text">
+      <param name="page">create-content?destination={nodeRef}&amp;itemId=prefix:model&amp;mimeType=text/plain</param>
+    </content>
+  </create-content>
+</config>
+----
+
+== config forms
+[source,xml]
+----
+<config>
+   <forms>
+      <default-controls>
+         <type name="type" template="path">
+            <control-param name="name">value</control-param>
+         </type>
+      </default-controls>
+
+      <constraint-handlers>
+         <constraint type="id" validation-handler="function" [message-id="key"] [message="string"] [event="string"] />
+      </constraint-handlers>
+
+      <dependencies>
+         <js src="path" />
+         <css src="path" />
+      </dependencies>
+   </forms>
+</config>
+
+<config evaluator="node-type" condition="type">
+   <forms>
+      <form [id="string"] [submission-url="url"]>
+         <view-form template="path" />
+         <edit-form template="path" />
+         <create-form template="path" />
+         <field-visibility>
+            <show id="string" [for-mode="view|edit|create"] [force="boolean"] />
+            <hide id="string" [for-mode="view|edit|create"] />
+         </field-visibility>
+         <appearance>
+            <set id="string" appearance="fieldset|panel|bordered-panel|title|whitespace|" [parent="string"] [label="string"] [label-id="key"] [template="path"] />
+
+            <field id="string" [label-id="key"] [label="string"] [description-id="key"] [description="string"]
+                   [help="string"] [help-id="key"] [read-only="boolean"] [mandatory="boolean"] [set="string"]>
+               <control [template="path"]>
+                  <control-param name="name">value</control-param>
+               </control>
+               <constraint-handlers>
+                  <constraint type="id" validation-handler="function" [message-id="string"] [message="string"] [event="string"] />
+               </constraint-handlers>
+            </field>
+         </appearance>
+      </form>
+   </forms>
+</config>
+----
+
+== config types
+[source,xml]
+----
+<config evaluator="string-compare" condition="DocumentLibrary">
+  <types>
+     <type name="cm:content">
+         <subtype name="$1:$2" />         
+     </type>     
+ </types>
+</config>
+----
+
+== constraint handlers
+[source,xml]
+----
+<constraint-handlers>
+   <constraint type="MANDATORY" validation-handler="Alfresco.forms.validation.mandatory" event="keyup" [message-id="key"] [message="string"]/>
+</constraint-handlers>
+----
+
+== default controls
+[source,xml]
+----
+<default-controls>
+   <type name="type" template="path">
+      <control-param name="name">value</control-param>
+   </type>
+</default-controls>
+----
+
+== forms dependencies
+[source,xml]
+----
+<dependencies>
+   <css src="/fdk/accordion/accordion.css" />
+   <js src="/fdk/accordion/accordion-min.js" />
+</dependencies>
+----
+
+== field date
+[source,xml]
+----
+<field id="$1:$2" label-id="$3" >
+	<control template="/org/alfresco/components/form/controls/date.ftl">
+		<control-param name="style">width:380px</control-param>
+	</control>
+</field>
+----
+
+== field mimetype
+[source,xml]
+----
+<field id="$1:$2" label-id="$3" >
+	<control template="/org/alfresco/components/form/controls/mimetype.ftl" />
+</field>
+----
+
+== field selectmany
+[source,xml]
+----
+<field id="$1:$2" label-id="$3" >
+	<control template="/org/alfresco/components/form/controls/selectmany.ftl">
+        <control-param name="options">
+			Value1|{$2},Value2|{$2},Value3|{$2}
+		</control-param>
+		<control-param name="style">width:380px</control-param>
+    </control>
+</field>
+----
+
+== field selectone
+[source,xml]
+----
+<field id="$1:$2" label-id="$3" >
+	<control template="/org/alfresco/components/form/controls/selectone.ftl">
+        <control-param name="options">
+			Value1|{$2},Value2|{$2},Value3|{$2}
+		</control-param>
+		<control-param name="style">width:380px</control-param>
+    </control>
+</field>
+----
+
+== field size
+[source,xml]
+----
+<field id="$1:$2" label-id="$3" >
+	<control template="/org/alfresco/components/form/controls/size.ftl" />
+</field>
+----
+
+== field textarea
+[source,xml]
+----
+<field id="$1:$2" label-id="$3" >
+	<control template="/org/alfresco/components/form/controls/textarea.ftl">		
+	</control>
+</field>
+
+== field textfield
+[source,xml]
+----
+<field id="$1:$2" label-id="$3" >
+	<control template="/org/alfresco/components/form/controls/textfield.ftl" />
+</field>
+----
+
+== field
+[source,xml]
+----
+<field id="$1:$2" label-id="$3" />
+----
+
+== forms hide
+[source,xml]
+----
+<hide id="string" [for-mode="view|edit|create"] />
+----
+
+== forms set 2-column
+[source,xml]
+----
+<set id="string" appearance="fieldset|panel|bordered-panel|title|whitespace|" [parent="string"] [label="string"] [label-id="key"] template="/org/alfresco/components/form/2-column-set.ftl" />
+----
+
+== forms set 3-column
+[source,xml]
+----
+<set id="string" appearance="fieldset|panel|bordered-panel|title|whitespace|" [parent="string"] [label="string"] [label-id="key"] template="/org/alfresco/components/form/3-column-set.ftl" />
+----
+
+== forms set
+[source,xml]
+----
+<set id="string" appearance="fieldset|panel|bordered-panel|title|whitespace|" [parent="string"] [label="string"] [label-id="key"] [template="path"] />
+----
+
+== forms field
+[source,xml]
+----
+<field id="string" [label-id="key"] [label="string"] [description-id="key"] [description="string"] [help="string"] [help-id="key"] [read-only="boolean"] [mandatory="boolean"] [set="string"]>
+   <control [template="path"]>
+      <control-param name="name">value</control-param>
+   </control>
+   <constraint-handlers>
+      <constraint type="id" validation-handler="function" [message-id="string"] [message="string"] [event="string"] />
+   </constraint-handlers>
+</field>
+----

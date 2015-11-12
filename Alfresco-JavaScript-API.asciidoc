@@ -1,0 +1,11 @@
+= Alfresco JavaScript API
+
+Just type your code and press ctrl + space when you need some Alfresco JS Api auto completion.
+
+e.g
+
+== node.createNode
+[source,js]
+----
+node.createNode("myfolder", "cm:folder");
+----

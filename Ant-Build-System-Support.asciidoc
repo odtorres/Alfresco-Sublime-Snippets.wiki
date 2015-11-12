@@ -1,0 +1,9 @@
+= Ant Build System Support
+
+Now we have dist-jar, dist-ant and hot-copy Ant Build System Support added, To build your ant project, navigate to Tools | Build System and select one of the following items:
+
+* DistAmp
+* DistJar
+* HotCopy
+
+Then open your build.xml file and press Ctrl + b. That's all 
